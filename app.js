@@ -1,7 +1,7 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 const db = createClient(
-  "https://jwmtojxklrrqbdjuett.supabase.co",
+  "https://jwmtojxjklrrqbdjuett.supabase.co",
   "sb_publishable_fX7IDFnf2IwsTco4XzO3dA_RSsmyjr4"
 );
 
