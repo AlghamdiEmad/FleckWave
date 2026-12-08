@@ -5,18 +5,24 @@ const db = createClient(
   "sb_publishable_fX7IDFnf2IwsTco4XzO3dA_RSsmyjr4"
 );
 
-const esc = (t) => String(t ?? "")
-  .replace(/&/g, "&")
-  .replace(/</g, "<")
-  .replace(/>/g, ">")
-  .replace(/"/g, """);
+function esc(t) {
+  return String(t ?? "")
+    .split("&").join("&")
+    .split("<").join("<")
+    .split(">").join(">")
+    .split('"').join(""");
+}
 
 async function initFeed() {
   const box = document.getElementById("feed");
   if (!box) return;
 
   box.innerHTML = "<p>جاري التحميل...</p>";
-  const { data, error } = await db.from("posts").select("*").order("created_at", { ascending: false }).limit(50);
+  const { data, error } = await db
+    .from("posts")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(50);
 
   if (error) {
     box.innerHTML = `<p style="color:#ef4444">${esc(error.message)}</p>`;
