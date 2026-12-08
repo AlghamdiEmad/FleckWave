@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | نجد</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <strong>تسجيل الدخول</strong>
+    <a href="index.html">رجوع</a>
+  </header>
+
+  <main class="wrap">
+    <form id="otp-request-form" class="card">
+      <p style="margin-bottom: 10px;">أدخل بريدك الإلكتروني لإرسال رمز التحقق:</p>
+      <input id="auth-email" class="input" type="email" placeholder="name@example.com" required>
+      <button type="submit" class="primary-btn">إرسال الرمز</button>
+    </form>
+
+    <form id="otp-verify-form" class="card" style="display: none;">
+      <p style="margin-bottom: 10px;">أدخل الرمز الذي وصلك على البريد:</p>
+      <input id="auth-token" class="input" type="text" placeholder="12345678" required>
+      <button type="submit" class="primary-btn">تأكيد الدخول</button>
+    </form>
+
+    <p id="auth-msg"></p>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
