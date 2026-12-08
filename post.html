@@ -1,1 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منشور جديد | نَـجْـد</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <strong>منشور جديد</strong>
+    <a href="index.html" style="text-decoration:none;color:#3b82f6">رجوع</a>
+  </header>
 
+  <main class="wrap">
+    <form id="post-form">
+      <textarea id="content" class="area" maxlength="60" placeholder="اكتب منشورك هنا (بحد أقصى 60 حرفاً)..."></textarea>
+      <div id="counter" style="text-align:left;color:#a0a0a0;font-size:.85rem;margin-bottom:12px">0 / 60</div>
+      <button type="submit" class="primary-btn">نشر</button>
+      <p id="msg" style="margin-top:12px;color:#a0a0a0;text-align:center"></p>
+    </form>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
