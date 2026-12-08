@@ -13,11 +13,19 @@
   </header>
 
   <main class="wrap">
-    <form id="otp-request-form" class="card">
-      <p style="margin-bottom: 10px;">أدخل بريدك الإلكتروني لإرسال رمز التحقق:</p>
-      <input id="auth-email" class="input" type="email" placeholder="name@example.com" required>
-      <button type="submit" class="primary-btn">إرسال الرمز</button>
-    </form>
+    <div class="card">
+      <button id="google-login-btn" type="button" class="primary-btn" style="width: 100%; margin-bottom: 14px;">
+        تسجيل الدخول عبر Google
+      </button>
+
+      <div style="text-align: center; opacity: 0.7; margin: 12px 0; font-size: 14px;">أو</div>
+
+      <form id="otp-request-form">
+        <p style="margin-bottom: 10px;">أدخل بريدك الإلكتروني لإرسال رمز التحقق:</p>
+        <input id="auth-email" class="input" type="email" placeholder="name@example.com" required>
+        <button type="submit" class="primary-btn" style="margin-top: 10px;">إرسال الرمز</button>
+      </form>
+    </div>
 
     <form id="otp-verify-form" class="card" style="display: none;">
       <p style="margin-bottom: 10px;">أدخل الرمز الذي وصلك على البريد:</p>
