@@ -5,36 +5,53 @@ const db = createClient(
   "sb_publishable_fX7IDFnf2IwsTco4XzO3dA_RSsmyjr4"
 );
 
-function esc(t) {
-  return String(t ?? "")
-    .split("&").join("&")
-    .split("<").join("<")
-    .split(">").join(">")
-    .split('"').join(""");
+function setText(el, txt) {
+  el.textContent = txt ?? "";
 }
 
 async function initFeed() {
   const box = document.getElementById("feed");
   if (!box) return;
 
-  box.innerHTML = "<p>جاري التحميل...</p>";
+  box.textContent = "جاري التحميل...";
   const { data, error } = await db
     .from("posts")
     .select("*")
     .order("created_at", { ascending: false })
     .limit(50);
 
+  box.textContent = "";
   if (error) {
-    box.innerHTML = `<p style="color:#ef4444">${esc(error.message)}</p>`;
+    const p = document.createElement("p");
+    p.style.color = "#ef4444";
+    setText(p, error.message);
+    box.appendChild(p);
     return;
   }
 
-  box.innerHTML = data?.length ? "" : "<p>لا توجد منشورات بعد.</p>";
-  data?.forEach((p) => {
-    const el = document.createElement("div");
-    el.className = "card";
-    el.innerHTML = `<strong>${esc(p.user_name || "مجهول")}</strong><p style="margin-top:6px;white-space:pre-line">${esc(p.content)}</p>`;
-    box.appendChild(el);
+  if (!data || !data.length) {
+    const p = document.createElement("p");
+    setText(p, "لا توجد منشورات بعد.");
+    box.appendChild(p);
+    return;
+  }
+
+  data.forEach((post) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const author = document.createElement("strong");
+    setText(author, post.user_name || "مجهول");
+    if (post.user_color) author.style.color = post.user_color;
+
+    const body = document.createElement("p");
+    body.style.marginTop = "6px";
+    body.style.whiteSpace = "pre-line";
+    setText(body, post.content);
+
+    card.appendChild(author);
+    card.appendChild(body);
+    box.appendChild(card);
   });
 }
 
@@ -46,29 +63,32 @@ function initPostForm() {
   const counter = document.getElementById("counter");
   const msg = document.getElementById("msg");
 
-  const updateCount = () => {
-    if (counter) counter.textContent = `${area.value.length} / 60`;
-  };
-  area.addEventListener("input", updateCount);
-  updateCount();
+  function syncCounter() {
+    if (counter && area) {
+      setText(counter, area.value.length + " / 60");
+    }
+  }
+
+  area.addEventListener("input", syncCounter);
+  syncCounter();
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const content = area.value.trim();
     if (!content) {
-      if (msg) msg.textContent = "اكتب نصاً أولاً.";
+      if (msg) setText(msg, "اكتب نصاً أولاً.");
       return;
     }
 
     const { error } = await db.from("posts").insert({
-      content,
+      content: content,
       user_name: localStorage.getItem("najd_name") || "مجهول",
       user_color: localStorage.getItem("najd_color") || "#ffffff",
       browser_id: localStorage.getItem("najd_bid") || "web"
     });
 
     if (error) {
-      if (msg) msg.textContent = error.message;
+      if (msg) setText(msg, error.message);
       return;
     }
 
@@ -91,7 +111,7 @@ function initSettings() {
     e.preventDefault();
     localStorage.setItem("najd_name", (nameIn?.value || "").trim() || "مجهول");
     localStorage.setItem("najd_color", colorIn?.value || "#ffffff");
-    if (msg) msg.textContent = "تم الحفظ.";
+    if (msg) setText(msg, "تم الحفظ.");
   });
 }
 
