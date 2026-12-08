@@ -156,7 +156,10 @@ function initAuth() {
 
     if (msg) msg.textContent = "جاري إرسال الرمز...";
     const { error } = await db.auth.signInWithOtp({
-      email: currentEmail
+      email: currentEmail,
+      options: {
+        emailRedirectTo: "https://alghandiemad.github.io/FleckWave/"
+      }
     });
 
     if (error) {
