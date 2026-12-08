@@ -139,6 +139,57 @@ function initSettings() {
   });
 }
 
+function initAuth() {
+  const reqForm = document.getElementById("otp-request-form");
+  const verForm = document.getElementById("otp-verify-form");
+  if (!reqForm || !verForm) return;
+
+  const emailIn = document.getElementById("auth-email");
+  const tokenIn = document.getElementById("auth-token");
+  const msg = document.getElementById("auth-msg");
+  let currentEmail = "";
+
+  reqForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    currentEmail = (emailIn?.value || "").trim();
+    if (!currentEmail) return;
+
+    if (msg) msg.textContent = "جاري إرسال الرمز...";
+    const { error } = await db.auth.signInWithOtp({
+      email: currentEmail
+    });
+
+    if (error) {
+      if (msg) msg.textContent = error.message;
+      return;
+    }
+
+    verForm.style.display = "block";
+    if (msg) msg.textContent = "تم إرسال الرمز إلى بريدك الإلكتروني.";
+  });
+
+  verForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const token = (tokenIn?.value || "").trim();
+    if (!currentEmail || !token) return;
+
+    if (msg) msg.textContent = "جاري التحقق...";
+    const { error } = await db.auth.verifyOtp({
+      email: currentEmail,
+      token,
+      type: "email"
+    });
+
+    if (error) {
+      if (msg) msg.textContent = error.message;
+      return;
+    }
+
+    location.href = "index.html";
+  });
+}
+
 initFeed();
 initPostForm();
 initSettings();
+initAuth();
