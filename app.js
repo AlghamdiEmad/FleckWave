@@ -14,6 +14,23 @@ function getBrowserId() {
   return id;
 }
 
+function createPostCard(post) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.dataset.postId = post.id;
+
+  const name = document.createElement("strong");
+  name.textContent = post.user_name || "مجهول";
+  if (post.user_color) name.style.color = post.user_color;
+
+  const text = document.createElement("p");
+  text.textContent = post.content || "";
+
+  card.appendChild(name);
+  card.appendChild(text);
+  return card;
+}
+
 async function initFeed() {
   const box = document.getElementById("feed");
   if (!box) return;
@@ -41,20 +58,25 @@ async function initFeed() {
   }
 
   for (const post of data) {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const name = document.createElement("strong");
-    name.textContent = post.user_name || "مجهول";
-    if (post.user_color) name.style.color = post.user_color;
-
-    const text = document.createElement("p");
-    text.textContent = post.content || "";
-
-    card.appendChild(name);
-    card.appendChild(text);
-    box.appendChild(card);
+    box.appendChild(createPostCard(post));
   }
+
+  db.channel("posts-realtime")
+    .on(
+      "postgres_changes",
+      { event: "INSERT", schema: "public", table: "posts" },
+      (payload) => {
+        const emptyMsg = Array.from(box.querySelectorAll("p")).find(
+          (p) => p.textContent === "لا توجد منشورات بعد."
+        );
+        if (emptyMsg) emptyMsg.remove();
+
+        if (!box.querySelector(`[data-post-id="${payload.new.id}"]`)) {
+          box.prepend(createPostCard(payload.new));
+        }
+      }
+    )
+    .subscribe();
 }
 
 function initPostForm() {
